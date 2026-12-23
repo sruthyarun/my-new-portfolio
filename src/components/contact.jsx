@@ -21,7 +21,7 @@ function Contact() {
 
     try {
       const res = await axios.post(
-        "http://localhost:5000/api/portfolio/contacts",
+        "https://my-portfolio-backend-7p3t.onrender.com/api/portfolio/contacts",
         form
       );
 

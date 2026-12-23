@@ -4,7 +4,7 @@ function Projects() {
   const [projects, setProjects] = useState([]);
   useEffect(() => {
 
-    axios.get("http://localhost:5000/api/portfolio/projects")
+    axios.get("https://my-portfolio-backend-7p3t.onrender.com/api/portfolio/projects")
       .then((response) => {
         setProjects(response.data.projects);
         console.log("Projects fetched successfully:", response.data);

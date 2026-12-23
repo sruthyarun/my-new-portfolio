@@ -1,18 +1,20 @@
 
 function Navbar() {
   return (
-    <header>
-      <nav>
-        <div className="navlinks">
-          <ul className="navlist">
-            <li><a href="#">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
+    <header className="header">
+      <a href="#home" className="logo">
+        <span></span>
+      </a>
+
+      <nav className="navbar">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
       </nav>
     </header>
+
   );
 }
 

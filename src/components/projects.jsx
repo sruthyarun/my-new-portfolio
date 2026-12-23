@@ -1,59 +1,52 @@
-
+import { useState, useEffect } from 'react'
+import axios from "axios";
 function Projects() {
+  const [projects, setProjects] = useState([]);
+  useEffect(() => {
+
+    axios.get("http://localhost:5000/api/portfolio/projects")
+      .then((response) => {
+        setProjects(response.data.projects);
+        console.log("Projects fetched successfully:", response.data);
+      })
+      .catch((error) => {
+        console.error("Error fetching projects:", error);
+      });
+  }, []);
+
   return (
-    <section id="projects">
-      <h2>My Projects</h2>
+    < section className="section" id="projects" >
 
-      <article>
-        <div className="projects">
+      <h2>My <span>Projects</span></h2>
 
-          <div className="project1">
-            <h3>Project 1: Kidzine</h3>
+      <div className="projects-container">
 
-            <img
-              className="propic"
-              src="/images/kidzine.jpg"
-              alt="Kidzine project"
-            />
-
-            <p>
-              This project presents a Kids Entertainment Website
-              developed to provide a safe and interactive online
-              platform for children.
-            </p>
-
-            <p>
-              Frontend: HTML, CSS, JavaScript<br />
-              Backend: ASP.NET (C#)<br />
-              Database: SQL Server
-            </p>
-          </div>
-
-          <div className="project2">
-            <h3>Project 2: Recruitment Website</h3>
+        {projects.map((project) => (
+          <div className="project-card" key={project.title}>
 
             <img
-              className="propic"
-              src="/images/recruit.jpg"
-              alt="Recruitment project"
+              src={project.imageUrl}
+              alt={project.title}
             />
 
-            <p>
-              This project presents a Recruitment Website
-              developed using PHP to simplify and streamline
-              the hiring process for both job seekers and employers.
-            </p>
+            <div className="project-content">
 
-            <p>
-              Frontend: HTML, CSS, JavaScript<br />
-              Backend: PHP<br />
-              Database: MySQL
-            </p>
+              <h3>{project.title}</h3>
+
+              <p>{project.description}</p>
+
+              <p className="tech">
+                <strong>Technologies:</strong> {project.technologies.join(", ")}
+              </p>
+
+            </div>
+
           </div>
+        ))}
 
-        </div>
-      </article>
-    </section>
+      </div>
+
+    </section >
   );
 }
 

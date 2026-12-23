@@ -1,11 +1,8 @@
 
 function Footer() {
   return (
-    <footer id="foots">
-      <p>
-        © 2026 Sruthy Arun |
-        Email: sruthymsasindran94@gmail.com
-      </p>
+    <footer>
+      © 2026 Sruthy Arun. All Rights Reserved.
     </footer>
   );
 }

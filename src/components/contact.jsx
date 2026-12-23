@@ -1,36 +1,86 @@
+import React, { useState } from "react";
+import axios from "axios";
 
 function Contact() {
-  const handleSubmit = (e) => {
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: ""
+  });
+  const handleChange = (e) => {
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value
+
+    });
+    console.log(form);
+  };
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    alert("Thank you! Your message has been submitted.");
+
+    try {
+      const res = await axios.post(
+        "http://localhost:5000/api/portfolio/contacts",
+        form
+      );
+
+      alert(res.data.message);
+
+    } catch (error) {
+      alert(error.response?.data?.message || "Contact failed");
+    }
   };
 
   return (
-    <section id="contact">
-      <article>
-        <div className="contact">
-          <h2>Contact Me</h2>
+    < section className="section" id="contact" >
 
-          <form onSubmit={handleSubmit}>
-            <label htmlFor="name">Name:</label>
-            <input type="text" id="name" required />
+      <h2>Contact <span>Me</span></h2>
 
-            <label htmlFor="email">Email:</label>
-            <input type="email" id="email" required />
+      <form className="contact-form" onSubmit={handleSubmit}>
 
-            <label htmlFor="subject">Subject:</label>
-            <input type="text" id="subject" required />
+        <input
+          type="text"
+          placeholder="Your Name"
+          name="name"
+          value={form.name}
+          onChange={handleChange}
+          required
+        />
 
-            <label htmlFor="message">Message:</label>
-            <textarea id="message" required />
+        <input
+          type="email"
+          name="email"
+          placeholder="Your Email"
+          value={form.email}
+          onChange={handleChange}
+          required
+        />
 
-            <button id="btnsend" type="submit">
-              Send
-            </button>
-          </form>
-        </div>
-      </article>
-    </section>
+        <input
+          type="text"
+          name="subject"
+          placeholder="Subject"
+          value={form.subject}
+          onChange={handleChange}
+          required
+        />
+
+        <textarea
+          placeholder="Your Message"
+          name="message"
+          value={form.message}
+          onChange={handleChange}
+          required
+        />
+
+        <button type="submit" className="btn primary-btn">
+          Send Message
+        </button>
+
+      </form>
+    </section >
+
   );
 }
 

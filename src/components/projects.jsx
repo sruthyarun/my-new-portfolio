@@ -25,10 +25,10 @@ function Projects() {
           <div className="project-card" key={project.title}>
 
             <img
-              src={project.imageUrl}
+              src={`https://my-portfolio-backend-7p3t.onrender.com${project.imageUrl}`}
               alt={project.title}
             />
-
+            {console.log("Project Image URL:", `https://my-portfolio-backend-7p3t.onrender.com${project.imageUrl}`)}
             <div className="project-content">
 
               <h3>{project.title}</h3>
@@ -39,6 +39,7 @@ function Projects() {
                 <strong>Technologies:</strong> {project.technologies.join(", ")}
               </p>
 
+              <p>Website: <a href={project.webUrl} target="_blank" rel="noopener noreferrer">{project.webUrl}</a></p>
             </div>
 
           </div>

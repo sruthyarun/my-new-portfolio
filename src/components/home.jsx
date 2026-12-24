@@ -33,7 +33,7 @@ function Home() {
             <div className="home-image">
                 <div className="profile-circle">
                     <img
-                        src="/images/profilePic.jpg"
+                        src="/images/sruthyms.jpeg"
                         alt="Sruthy Arun"
                     />
                 </div>

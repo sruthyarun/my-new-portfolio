@@ -25,7 +25,7 @@ function Projects() {
           <div className="project-card" key={project.title}>
 
             <img
-              src={`https://my-portfolio-backend-7p3t.onrender.com${project.imageUrl}`}
+              src={`https://my-portfolio-backend-7p3t.onrender.com/uploads${project.imageUrl}`}
               alt={project.title}
             />
             {console.log("Project Image URL:", `https://my-portfolio-backend-7p3t.onrender.com${project.imageUrl}`)}
